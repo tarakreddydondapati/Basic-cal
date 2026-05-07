@@ -1,6 +1,7 @@
-def add(a,b):
-    return a+b
+def add(a,b,c):
+    return a+b+c
 
 a = int(input("enter a  first number:"))
 b =int(input("enter a second number:"))
-print("Addition of two numbers :",add(a,b))
+c = int(input("enter the third number:"))
+print("Addition of two numbers :",add(a,b,c))
