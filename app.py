@@ -16,34 +16,41 @@
 
 #print(n1+n2+n3)
 from helpers import *
+import streamlit as st
 
-n1 = int(input("Enter the first number "))
-n2 = int(input(" Enter the  Second  number "))
+st.title('Calculator of two number')
 
-print("Select the operation to do the two number")
-print("Type 1- Multiplication")
-print("Type 2 - Addition")
-print("Type 3 - subtraction")
-print("Type 4 - Power / Exponential")
-print("Type 5 - divide")
+#n1 = int(input("Enter the first number "))
+n1 = int(st.number_input("Enter the first number:", key="num1"))
+
+#n2 = int(input(" Enter the Second number "))
+n2 = int(st.number_input("Enter the second number:", key="num2"))
 
 
-operator = int(input("Enter the Option from above"))
+st.write("Select the operation to do the two number")
+st.write("Type 1 - Multiplication")
+st.write("Type 2 - Addition")
+st.write("Type 3 - subtraction")
+st.write("Type 4 - Power / Exponential")
+st.write("Type 5 - divide")
 
-if operator ==  1:
-    print(mul(n1,n2))
+
+operator = int(st.number_input("Enter the Option from above", min_value=1, max_value=5, step=1))
+
+if operator == 1:
+    st.write(mul(n1, n2))
 
 elif operator == 2:
-    print(add(n1,n2))
+    st.write(add(n1, n2))
 
 elif operator == 3:
-    print(sub(n1,n2))
+    st.write(sub(n1, n2))
 
 elif operator == 4:
-    print(power(n1,n2))
+    st.write(power(n1, n2))
 
 elif operator == 5:
-    print(divide (n1,n2))
+    st.write(divide(n1, n2))
 
 else:
-    print("Error")
+    st.write("Error")
