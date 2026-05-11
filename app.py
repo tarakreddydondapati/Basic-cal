@@ -18,39 +18,34 @@
 from helpers import *
 import streamlit as st
 
-st.title('Calculator of two number')
+st.title("Calculator of two number")
 
-#n1 = int(input("Enter the first number "))
-n1 = int(st.number_input("Enter the first number:", key="num1"))
+# Input fields
+n1 = st.number_input("Enter the first number:", value=0)
+n2 = st.number_input("Enter the second number:", value=0)
 
-#n2 = int(input(" Enter the Second number "))
-n2 = int(st.number_input("Enter the second number:", key="num2"))
+# Select box for operations
+operation = st.selectbox(
+    "Operation",
+    ("Add", "Subtract", "Multiply", "Power", "Divide")
+)
 
+# Button
+if st.button("Show Result"):
 
-st.write("Select the operation to do the two number")
-st.write("Type 1 - Multiplication")
-st.write("Type 2 - Addition")
-st.write("Type 3 - subtraction")
-st.write("Type 4 - Power / Exponential")
-st.write("Type 5 - divide")
+    if operation == "Add":
+        result = add(n1, n2)
 
+    elif operation == "Subtract":
+        result = sub(n1, n2)
 
-operator = int(st.number_input("Enter the Option from above", min_value=1, max_value=5, step=1))
+    elif operation == "Multiply":
+        result = mul(n1, n2)
 
-if operator == 1:
-    st.write(mul(n1, n2))
+    elif operation == "Power":
+        result = power(n1, n2)
 
-elif operator == 2:
-    st.write(add(n1, n2))
+    elif operation == "Divide":
+        result = divide(n1, n2)
 
-elif operator == 3:
-    st.write(sub(n1, n2))
-
-elif operator == 4:
-    st.write(power(n1, n2))
-
-elif operator == 5:
-    st.write(divide(n1, n2))
-
-else:
-    st.write("Error")
+    st.success(f"Result: {result}")
